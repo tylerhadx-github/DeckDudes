@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, reactive } from 'vue'
+import { FLOORING } from '../data/defaults'
 import { SITE } from '../data/site'
+import { PAGES } from '../lib/content'
 import { loadDesign, loadPreview } from '../lib/storage'
 
 const design = loadDesign()
@@ -16,7 +18,10 @@ const form = reactive({
 
 const summary = computed(() => {
   const deck = design.deck
-  return `${design.houseType.replaceAll('_', ' ')} · ${deck.widthFt}×${deck.depthFt} ft · ${deck.flooring} · ${deck.railing} rail · ${deck.stairs} stairs`
+  const flooring = FLOORING.find((item) => item.id === deck.flooring)?.name ?? deck.flooring
+  const cover = deck.covered ? 'covered' : 'open'
+  const turn = deck.stairTurn === 'corner' ? 'corner stairs' : 'straight stairs'
+  return `${design.houseType.replaceAll('_', ' ')} · ${deck.widthFt}×${deck.depthFt} ft · ${flooring} · ${deck.railing} rail · ${cover} · ${turn}`
 })
 
 function submit() {
@@ -35,9 +40,9 @@ function submit() {
 
 <template>
   <main class="page">
-    <p class="muted">Get estimate</p>
-    <h1>Get in touch</h1>
-    <p class="lede">Tell us about your project. We are excited to start new projects and will contact you within 24 hours of receiving this form. Photos and video of the backyard help, and you can attach them to the email.</p>
+    <p class="muted">{{ PAGES.estimateEyebrow }}</p>
+    <h1>{{ PAGES.estimateTitle }}</h1>
+    <p class="lede">{{ PAGES.estimateLede }}</p>
     <img v-if="preview" class="preview-shot" :src="preview" alt="Current 3D deck preview" />
     <p v-if="preview" class="muted">{{ summary }}</p>
     <form class="form-grid" @submit.prevent="submit">

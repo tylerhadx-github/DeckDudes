@@ -1,0 +1,16 @@
+{
+  "items": [
+    { "image": "/projects/01.jpg", "alt": "Deck framing in progress" },
+    { "image": "/projects/02.jpg", "alt": "Finished backyard deck" },
+    { "image": "/projects/03.jpg", "alt": "Composite deck and railing" },
+    { "image": "/projects/04.jpg", "alt": "Cabin balcony deck" },
+    { "image": "/projects/05.jpg", "alt": "Custom backyard deck" },
+    { "image": "/projects/06.jpg", "alt": "Raised deck with stairs" },
+    { "image": "/projects/07.jpg", "alt": "Deck overlooking the yard" },
+    { "image": "/projects/08.jpg", "alt": "Outdoor living deck" },
+    { "image": "/projects/09.jpg", "alt": "Completed residential deck" },
+    { "image": "/projects/10.png", "alt": "Deck project photo" },
+    { "image": "/projects/11.jpg", "alt": "Finished deck and yard" },
+    { "image": "/projects/12.jpg", "alt": "Deck with railing detail" }
+  ]
+}

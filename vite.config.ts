@@ -8,6 +8,21 @@ function json(res: { statusCode: number; setHeader: (k: string, v: string) => vo
   res.end(JSON.stringify(body))
 }
 
+function adminIndexPlugin(): Plugin {
+  return {
+    name: 'deckdudes-admin-index',
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const path = req.url?.split('?')[0]
+        if (path === '/admin' || path === '/admin/') {
+          req.url = `/admin/index.html${req.url?.includes('?') ? req.url.slice(req.url.indexOf('?')) : ''}`
+        }
+        next()
+      })
+    },
+  }
+}
+
 function localApiPlugin(): Plugin {
   return {
     name: 'deckdudes-local-api',
@@ -41,7 +56,7 @@ function localApiPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [vue(), localApiPlugin()],
+  plugins: [vue(), adminIndexPlugin(), localApiPlugin()],
   server: {
     port: 5173,
     strictPort: true,

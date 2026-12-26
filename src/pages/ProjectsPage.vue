@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { PROJECTS } from '../data/site'
+import { PAGES, PROJECTS } from '../lib/content'
 </script>
 
 <template>
   <main class="page">
-    <p class="muted">Completed projects</p>
-    <h1>70+ Dreams Built</h1>
-    <p class="lede">Turn your vision into reality. Experience your home in a new way. Guaranteed. Everything from initial design to the final punch list is done with 5 star service.</p>
+    <p class="muted">{{ PAGES.projectsEyebrow }}</p>
+    <h1>{{ PAGES.projectsTitle }}</h1>
+    <p class="lede">{{ PAGES.projectsLede }}</p>
     <div class="gallery" style="margin-top: 1.5rem">
-      <img v-for="project in PROJECTS" :key="project.src" :src="project.src" :alt="project.alt" />
+      <img v-for="project in PROJECTS" :key="project.image" :src="project.image" :alt="project.alt" />
     </div>
   </main>
 </template>

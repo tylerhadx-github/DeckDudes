@@ -1,0 +1,111 @@
+# Local: run `npm run cms` with the site, then open /admin and click Login.
+# Production: GitHub OAuth via /api/auth. Editors need write access to the repo.
+local_backend: true
+site_url: https://mango-moss-0b4dc8210.5.azurestaticapps.net
+display_url: https://mango-moss-0b4dc8210.5.azurestaticapps.net
+show_preview_links: true
+
+backend:
+  name: github
+  repo: tylerhadx-github/DeckDudes
+  branch: master
+  base_url: https://mango-moss-0b4dc8210.5.azurestaticapps.net
+  auth_endpoint: api/auth
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: journal
+    label: Journal
+    label_singular: Post
+    folder: src/content/journal
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}}"
+    preview_path: journal/{{slug}}
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, date_format: YYYY-MM-DD, time_format: false }
+      - { label: Author, name: author, widget: string, default: Kolbe Raiche }
+      - { label: Excerpt, name: excerpt, widget: text }
+      - { label: Cover photo, name: cover, widget: image, required: false, hint: "Optional photo shown on the journal card and post." }
+      - { label: Body, name: body, widget: markdown }
+      - { label: Hide from the site, name: draft, widget: boolean, default: false, required: false }
+
+  - name: projects
+    label: Project photos
+    files:
+      - name: projects
+        label: Gallery
+        file: src/content/projects.json
+        preview_path: projects
+        fields:
+          - label: Photos
+            name: items
+            widget: list
+            summary: "{{alt}}"
+            fields:
+              - { label: Photo, name: image, widget: image, hint: "Upload a new photo, or keep an existing /projects path." }
+              - { label: Alt text, name: alt, widget: string, hint: "Describe the photo for people who cannot see it." }
+
+  - name: pricing
+    label: Pricing
+    files:
+      - name: packages
+        label: Price ranges
+        file: src/content/pricing.json
+        preview_path: pricing
+        fields:
+          - label: Packages
+            name: items
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Range, name: range, widget: string }
+              - { label: Details, name: body, widget: text }
+
+  - name: pages
+    label: Page copy
+    files:
+      - name: pages
+        label: Journal, projects, pricing, and estimate
+        file: src/content/pages.json
+        fields:
+          - { label: Journal eyebrow, name: journalEyebrow, widget: string }
+          - { label: Journal title, name: journalTitle, widget: string }
+          - { label: Projects eyebrow, name: projectsEyebrow, widget: string }
+          - { label: Projects title, name: projectsTitle, widget: string }
+          - { label: Projects intro, name: projectsLede, widget: text }
+          - { label: Pricing eyebrow, name: pricingEyebrow, widget: string }
+          - { label: Pricing title, name: pricingTitle, widget: string }
+          - { label: Pricing intro, name: pricingLede, widget: text }
+          - { label: Estimate eyebrow, name: estimateEyebrow, widget: string }
+          - { label: Estimate title, name: estimateTitle, widget: string }
+          - { label: Estimate intro, name: estimateLede, widget: text }
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Contact and company
+        file: src/content/site.json
+        fields:
+          - { label: Company name, name: name, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Service area, name: area, widget: string }
+          - { label: Phone, name: phone, widget: string }
+          - { label: Email, name: email, widget: string }
+          - label: Social links
+            name: social
+            widget: list
+            summary: "{{label}}"
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: URL, name: href, widget: string }

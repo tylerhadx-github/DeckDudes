@@ -3,6 +3,10 @@
   "Values": {
     "AzureWebJobsStorage": "",
     "FUNCTIONS_WORKER_RUNTIME": "node",
-    "AZURE_MAPS_KEY": ""
+    "AZURE_MAPS_KEY": "",
+    "OAUTH_CLIENT_ID": "",
+    "OAUTH_CLIENT_SECRET": "",
+    "OAUTH_REDIRECT_URI": "",
+    "OAUTH_ORIGINS": "mango-moss-0b4dc8210.5.azurestaticapps.net,localhost:4280,localhost:5173"
   }
 }

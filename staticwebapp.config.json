@@ -1,14 +1,22 @@
 {
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/assets/*", "/projects/*", "/api/*", "*.{css,js,svg,png,jpg,jpeg,webp,ico}"]
+    "exclude": ["/admin", "/admin/*", "/uploads/*", "/assets/*", "/projects/*", "/api/*", "*.{css,js,svg,png,jpg,jpeg,webp,ico,yml,yaml,json}"]
   },
+  "routes": [
+    {
+      "route": "/admin",
+      "rewrite": "/admin/index.html"
+    }
+  ],
   "responseOverrides": {
     "404": {
       "rewrite": "/index.html"
     }
   },
   "mimeTypes": {
-    ".json": "application/json"
+    ".json": "application/json",
+    ".yml": "text/yaml",
+    ".yaml": "text/yaml"
   }
 }

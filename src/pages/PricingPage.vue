@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { PRICING } from '../data/site'
+import { PAGES } from '../lib/content'
 </script>
 
 <template>
   <main class="page">
-    <p class="muted">Custom deck pricing</p>
-    <h1>Build your vision</h1>
-    <p class="lede">Most projects land in one of these ranges. Finishes, stairs, and site conditions move the number. See the deck in 3D first, then we will give you a firm price.</p>
+    <p class="muted">{{ PAGES.pricingEyebrow }}</p>
+    <h1>{{ PAGES.pricingTitle }}</h1>
+    <p class="lede">{{ PAGES.pricingLede }}</p>
     <div class="card-grid">
       <article v-for="item in PRICING" :key="item.name" class="card">
         <h2>{{ item.name }}</h2>

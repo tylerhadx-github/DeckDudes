@@ -12,7 +12,9 @@ export function loadDesign(): SiteDesign {
   const raw = sessionStorage.getItem(KEY)
   if (!raw) return defaultDesign()
   try {
-    return { ...defaultDesign(), ...JSON.parse(raw) } as SiteDesign
+    const parsed = JSON.parse(raw) as SiteDesign
+    const base = defaultDesign()
+    return { ...base, ...parsed, deck: { ...base.deck, ...parsed.deck } }
   } catch {
     return defaultDesign()
   }

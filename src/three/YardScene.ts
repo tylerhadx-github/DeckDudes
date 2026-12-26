@@ -10,11 +10,11 @@ import { buildPackHouse, type AttachFrame } from './houses'
 import { buildPlants } from './vegetation'
 
 const FILM_SHOTS = [
-  { angle: -0.28, radius: 24, height: 4.6, look: new THREE.Vector3(0, 2.1, 0) },
-  { angle: 2.35, radius: 17, height: 4.8, look: new THREE.Vector3(0, 2.3, 3.2) },
-  { angle: 2.95, radius: 12.8, height: 3.5, look: new THREE.Vector3(0.1, 2.4, 6.6) },
-  { angle: 2.7, radius: 13.6, height: 1.65, look: new THREE.Vector3(0.3, 1.05, 6.8) },
-  { angle: 2.9, radius: 22, height: 8.6, look: new THREE.Vector3(0, 1.8, 2) },
+  { angle: -2.12, radius: 10.8, height: 4.5, look: new THREE.Vector3(-1.15, 2.15, 6.2) },
+  { angle: -2.34, radius: 12.8, height: 3.55, look: new THREE.Vector3(-1.3, 2.35, 6.15) },
+  { angle: -2.7, radius: 17.6, height: 5.75, look: new THREE.Vector3(-0.55, 2.45, 7.05) },
+  { angle: -2.68, radius: 14.4, height: 2.9, look: new THREE.Vector3(-1.05, 1.55, 6.45) },
+  { angle: -2.42, radius: 20.8, height: 7.3, look: new THREE.Vector3(-1.55, 2.15, 5.35) },
 ]
 
 function filmPose(shot: (typeof FILM_SHOTS)[number]) {
@@ -32,6 +32,7 @@ const PRESETS: Record<Exclude<CameraPreset, 'orbit'>, { pos: THREE.Vector3; look
   backyard: { pos: new THREE.Vector3(10.5, 6.4, 18.5), look: new THREE.Vector3(0, 2.3, 3.5) },
   street: { pos: new THREE.Vector3(2.5, 4.2, -22), look: new THREE.Vector3(0, 2.2, 0) },
   top: { pos: new THREE.Vector3(0.1, 26, 4), look: new THREE.Vector3(0, 0, 3) },
+  deck: { pos: new THREE.Vector3(2.2, 4.2, 8.5), look: new THREE.Vector3(0, 2.4, 5.2) },
 }
 
 export class YardScene {
@@ -50,6 +51,7 @@ export class YardScene {
   reducedMotion = false
   placing = false
   selectedPlant: string | null = null
+  private houseKey = ''
   private raycaster = new THREE.Raycaster()
   private pointer = new THREE.Vector2()
   private ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
@@ -73,7 +75,9 @@ export class YardScene {
     this.scene = new THREE.Scene()
     this.scene.fog = new THREE.Fog('#cfe4f5', 40, 90)
     this.camera = new THREE.PerspectiveCamera(48, 1, 0.1, 200)
-    this.camera.position.copy(filmPose(FILM_SHOTS[0]).pos)
+    const opening = filmPose(FILM_SHOTS[0])
+    this.camera.position.copy(opening.pos)
+    this.camera.lookAt(opening.look)
 
     this.addSky()
     this.addLights()
@@ -113,18 +117,24 @@ export class YardScene {
   }
 
   private addLights() {
-    this.scene.add(new THREE.HemisphereLight('#f4f7fb', '#7d9a55', 0.85))
-    const sun = new THREE.DirectionalLight('#fff4dc', 2.15)
-    sun.position.set(12, 18, 8)
+    this.scene.add(new THREE.HemisphereLight('#e7eef4', '#6f8550', 0.78))
+    const sun = new THREE.DirectionalLight('#fff1d6', 2.2)
+    sun.position.set(14, 20, 7)
     sun.castShadow = true
-    sun.shadow.mapSize.set(2048, 2048)
+    sun.shadow.mapSize.set(4096, 4096)
     sun.shadow.camera.near = 1
-    sun.shadow.camera.far = 50
-    sun.shadow.camera.left = -24
-    sun.shadow.camera.right = 24
-    sun.shadow.camera.top = 24
-    sun.shadow.camera.bottom = -24
+    sun.shadow.camera.far = 55
+    sun.shadow.camera.left = -26
+    sun.shadow.camera.right = 26
+    sun.shadow.camera.top = 26
+    sun.shadow.camera.bottom = -26
+    sun.shadow.bias = -0.00018
+    sun.shadow.normalBias = 0.028
+    sun.shadow.radius = 2.4
     this.scene.add(sun)
+    const fill = new THREE.DirectionalLight('#d7e4f2', 0.38)
+    fill.position.set(-10, 8, -6)
+    this.scene.add(fill)
   }
 
   private addGround() {
@@ -179,16 +189,28 @@ export class YardScene {
     let pos = PRESETS[preset].pos.clone()
     let look = PRESETS[preset].look.clone()
     if (attach) {
-      const span = Math.max(attach.length, 12)
+      const span = Math.max(attach.length, this.design.useFootprint ? 24 : 12)
       if (preset === 'backyard') {
-        pos = attach.origin.clone().add(attach.normal.clone().multiplyScalar(span + 8)).add(new THREE.Vector3(0, 6.2, 0))
-        look = attach.origin.clone().add(new THREE.Vector3(0, attach.floorY + 1.4, 0))
+        pos = attach.origin.clone().add(attach.normal.clone().multiplyScalar(span + 12)).add(new THREE.Vector3(0, 8.4, 0))
+        look = attach.origin.clone().add(attach.normal.clone().multiplyScalar(2)).add(new THREE.Vector3(0, attach.floorY + 1.6, 0))
       } else if (preset === 'street') {
-        pos = attach.origin.clone().add(attach.normal.clone().multiplyScalar(-(span + 10))).add(new THREE.Vector3(0, 4.4, 0))
+        pos = attach.origin.clone().add(attach.normal.clone().multiplyScalar(-(span + 12))).add(new THREE.Vector3(0, 5.2, 0))
         look = new THREE.Vector3(0, 2.2, 0)
       } else if (preset === 'top') {
-        pos = new THREE.Vector3(0.1, span + 16, 0.2)
+        pos = new THREE.Vector3(0.1, span + 18, 0.2)
         look = attach.origin.clone()
+      } else if (preset === 'deck') {
+        const deckY = Math.max(this.design.deck.heightFt * 0.3048, attach.floorY || 0.3)
+        const depth = this.design.deck.depthFt * 0.3048
+        pos = attach.origin
+          .clone()
+          .add(attach.normal.clone().multiplyScalar(depth + 1.8))
+          .add(attach.tangent.clone().multiplyScalar(1.4))
+          .add(new THREE.Vector3(0, deckY + 1.55, 0))
+        look = attach.origin
+          .clone()
+          .add(attach.normal.clone().multiplyScalar(depth * 0.42))
+          .add(new THREE.Vector3(0, deckY + 0.05, 0))
       }
     }
     this.camera.position.copy(pos)
@@ -231,16 +253,27 @@ export class YardScene {
     const built =
       this.design.useFootprint && this.design.footprint?.length
         ? buildFootprintHouse(this.design.footprint, this.design.houseType, this.design.attachEdge, this.design.footprintHeightM)
-        : buildPackHouse(this.design.houseType, this.design.garageSide)
+        : buildPackHouse(this.design.houseType, this.design.garageSide, this.design.attachEdge)
 
     this.attach = built.attach
     this.houseRoot.add(built.group)
     this.deckRoot.add(buildDeck(this.design.deck, built.attach))
     this.plantRoot.add(buildPlants(this.design.plants))
     this.plantRoot.visible = this.design.vegetation
+    const houseKey = [
+      this.design.useFootprint,
+      this.design.attachEdge,
+      this.design.houseType,
+      this.design.garageSide,
+      this.design.footprint?.length ?? 0,
+      this.design.lat,
+      this.design.lon,
+    ].join(':')
     if (this.mode === 'builder' && this.controls) {
       this.controls.target.copy(built.attach.origin).add(new THREE.Vector3(0, built.attach.floorY + 1.2, 0))
+      if (houseKey !== this.houseKey) this.setCameraPreset('backyard')
     }
+    this.houseKey = houseKey
 
     if (this.design.garageSide === 'left' && !this.design.useFootprint) {
       this.houseRoot.scale.x = 1
@@ -267,6 +300,10 @@ export class YardScene {
     this.camera.position.set(Math.sin(angle) * radius, height, -Math.cos(angle) * radius)
     const look = a.look.clone().lerp(b.look, t)
     this.camera.lookAt(look)
+    const viewW = Math.max(this.canvas.clientWidth || window.innerWidth, 1)
+    const viewH = Math.max(this.canvas.clientHeight || window.innerHeight, 1)
+    if (viewW >= 900) this.camera.setViewOffset(viewW, viewH, -viewW * 0.08, viewH * 0.02, viewW, viewH)
+    else this.camera.clearViewOffset()
   }
 
   private pointerToGround(event: PointerEvent) {

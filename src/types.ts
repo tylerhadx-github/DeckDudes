@@ -12,13 +12,25 @@ export type HouseId =
 
 export type DeckShape = 'rect' | 'L' | 'wrap'
 export type BoardDir = 'length' | 'width'
-export type FlooringId = 'saddle' | 'beach_dune' | 'clam_shell' | 'island_mist' | 'woodgrain'
+export type FlooringId =
+  | 'pt_pine'
+  | 'cedar'
+  | 'saddle'
+  | 'beach_dune'
+  | 'clam_shell'
+  | 'spiced_rum'
+  | 'havana_gold'
+  | 'island_mist'
+  | 'lava_rock'
+  | 'pvc_slate'
+  | 'woodgrain'
+export type CameraPreset = 'orbit' | 'backyard' | 'street' | 'top' | 'deck'
 export type RailingId = 'none' | 'wood' | 'metal' | 'cable'
 export type PostStyle = 'square' | 'turned'
 export type StairRun = 'none' | 'short' | 'long'
+export type StairTurn = 'straight' | 'corner'
 export type StairSide = 'left' | 'center' | 'right'
 export type GarageSide = 'left' | 'right'
-export type CameraPreset = 'orbit' | 'backyard' | 'street' | 'top'
 export type PlantKind = 'tree' | 'shrub'
 export type SceneMode = 'film' | 'builder'
 
@@ -49,6 +61,8 @@ export interface DeckDesign {
   railHeightFt: number
   stairs: StairRun
   stairSide: StairSide
+  stairTurn: StairTurn
+  covered: boolean
   doorOffset: number
 }
 

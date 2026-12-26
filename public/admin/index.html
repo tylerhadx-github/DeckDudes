@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>The Deck Dudes Content Manager</title>
+    <base href="/admin/" />
+    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+  </head>
+  <body>
+    <script>
+      if (!window.location.pathname.endsWith("/")) {
+        var next = window.location.pathname + "/" + window.location.search + window.location.hash;
+        window.location.replace(next);
+      }
+    </script>
+    <script src="https://unpkg.com/decap-cms@^3.3.3/dist/decap-cms.js"></script>
+    <script src="/admin/preview.js"></script>
+    <script src="/admin/webmcp-lib.js"></script>
+    <script src="/admin/webmcp.js"></script>
+  </body>
+</html>

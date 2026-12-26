@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "name": "EntryWay Deck",
+      "range": "Most spend $6,000–$10,000",
+      "body": "Includes teardown and removal of the existing deck, new footings and framing, railing, and column wrapping. Also includes grip tape for slip protection."
+    },
+    {
+      "name": "Intimate Deck",
+      "range": "Most spend $9,000–$25,000",
+      "body": "Includes teardown of the existing deck, new footings and framing, a short staircase, railing, and fascia. Small backyard decks are up to 400 sq ft."
+    },
+    {
+      "name": "Large Backyard Deck",
+      "range": "Most spend $20,000–$45,000",
+      "body": "Includes teardown of the existing deck, new footings and framing, a long staircase, railing, and fascia. Large backyard decks are over 400 sq ft, depending on finishes."
+    },
+    {
+      "name": "Sky's The Limit",
+      "range": "Custom designed",
+      "body": "Everything needed for a one-of-a-kind outdoor space. Top-of-the-line finishes are designed with you from the first sketch through the last board."
+    }
+  ]
+}

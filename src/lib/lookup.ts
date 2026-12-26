@@ -1,4 +1,4 @@
-import type { LonLat } from '../types'
+import type { HouseId, LonLat } from '../types'
 
 export interface GeocodeResult {
   ok: boolean
@@ -10,11 +10,17 @@ export interface GeocodeResult {
   error?: string
 }
 
+export type HouseTypeConfidence = 'high' | 'medium' | 'low'
+
 export interface FootprintResult {
   ok: boolean
   source?: string
   ring?: number[][]
   heightM?: number | null
+  distanceM?: number
+  suggestedHouseType?: HouseId
+  houseTypeConfidence?: HouseTypeConfidence
+  houseTypeReason?: string
   error?: string
 }
 
